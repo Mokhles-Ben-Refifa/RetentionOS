@@ -1,0 +1,47 @@
+{
+  "paired_customers": 25,
+  "metrics": {
+    "save_rate_winnable_pct": {
+      "baseline": 100.0,
+      "concession": 96.0
+    },
+    "one_shot_save_rate_winnable_pct": {
+      "baseline": 72.0,
+      "concession": 36.0
+    },
+    "avg_discount_per_saved_customer": {
+      "baseline": 53.45,
+      "concession": 41.84
+    },
+    "avg_overpay_per_saved_customer": {
+      "baseline": 26.2,
+      "concession": 14.25
+    },
+    "saved_at_exact_minimum_pct": {
+      "baseline": 12.0,
+      "concession": 20.8
+    },
+    "avg_rounds": {
+      "baseline": 1.32,
+      "concession": 2.2
+    },
+    "guardrail_blocks_total": {
+      "baseline": 9,
+      "concession": 20
+    },
+    "avg_latency_s": {
+      "baseline": 11.61,
+      "concession": 18.13
+    },
+    "avg_llm_calls": {
+      "baseline": 3.96,
+      "concession": 6.16
+    }
+  },
+  "saved_by_both": 24,
+  "paired_overpay_reduction_pct": 43.9,
+  "paired_discount_reduction_pct": 21.1,
+  "lost_by_concession_only": [
+    "0876-WDUUZ"
+  ]
+}

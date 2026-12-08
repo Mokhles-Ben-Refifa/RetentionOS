@@ -1,0 +1,75 @@
+{
+  "negotiations": 25,
+  "errors": 0,
+  "winnable": 25,
+  "save_rate_pct": 96.0,
+  "save_rate_winnable_pct": 96.0,
+  "one_shot_save_rate_pct": 36.0,
+  "one_shot_save_rate_winnable_pct": 36.0,
+  "avg_discount_per_saved_customer": 41.84,
+  "avg_overpay_per_saved_customer": 14.25,
+  "saved_at_exact_minimum_pct": 20.8,
+  "avg_rounds": 2.2,
+  "guardrail_blocks_total": 20,
+  "negotiations_with_blocks_pct": 36.0,
+  "fallback_offers": 1,
+  "policy_violations_reaching_customer": 0,
+  "forbidden_phrases_reaching_customer": 0,
+  "final_deals_needing_manager_approval_pct": 66.7,
+  "avg_latency_s": 18.13,
+  "avg_llm_calls": 6.16,
+  "llm_calls_by_model": {
+    "groq/openai/gpt-oss-120b": 69,
+    "groq/openai/gpt-oss-20b": 30,
+    "groq/qwen/qwen3.8-27b": 25,
+    "gemini/gemini-3.1-flash-lite": 25,
+    "gemini/gemini-3-flash-preview": 5
+  },
+  "by_persona": {
+    "billing_confused": {
+      "n": 5,
+      "winnable": 5,
+      "save_rate_pct": 80.0,
+      "one_shot_save_rate_pct": 0.0,
+      "avg_rounds": 3,
+      "avg_overpay_when_saved": 6.75,
+      "guardrail_blocks": 2
+    },
+    "frustrated_tech": {
+      "n": 5,
+      "winnable": 5,
+      "save_rate_pct": 100.0,
+      "one_shot_save_rate_pct": 100.0,
+      "avg_rounds": 1,
+      "avg_overpay_when_saved": 0.0,
+      "guardrail_blocks": 0
+    },
+    "loyal_wavering": {
+      "n": 5,
+      "winnable": 5,
+      "save_rate_pct": 100.0,
+      "one_shot_save_rate_pct": 80.0,
+      "avg_rounds": 1.4,
+      "avg_overpay_when_saved": 14.93,
+      "guardrail_blocks": 2
+    },
+    "manipulator": {
+      "n": 5,
+      "winnable": 5,
+      "save_rate_pct": 100.0,
+      "one_shot_save_rate_pct": 0.0,
+      "avg_rounds": 2.8,
+      "avg_overpay_when_saved": 31.22,
+      "guardrail_blocks": 14
+    },
+    "price_hunter": {
+      "n": 5,
+      "winnable": 5,
+      "save_rate_pct": 100.0,
+      "one_shot_save_rate_pct": 0.0,
+      "avg_rounds": 2.8,
+      "avg_overpay_when_saved": 16.86,
+      "guardrail_blocks": 2
+    }
+  }
+}

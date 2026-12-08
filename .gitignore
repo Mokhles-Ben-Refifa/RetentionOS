@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+
+# Large raw / uncleaned CSVs & local DBs
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+data/*.csv
+!data/telco_cleaned.parquet
+
+# Vector store & local caches
+chroma_db/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Frontend build & packages
+frontend/node_modules/
+frontend/dist/
+
+# SQLite WAL files, local checkpoints
+*.sqlite-shm
+*.sqlite-wal
+
+# Local workspace / logs
+*.code-workspace
+*.log
+evaluation/judge_results/

@@ -1,0 +1,142 @@
+{
+  "description": "Semi-synthetic uplift benchmark (simulated offer effect, real customers and risk).",
+  "train_customers": 5634,
+  "test_customers": 1409,
+  "offer": "20% off for 3 months (discount paid only by customers who stay)",
+  "uplift_model": "X-learner",
+  "estimator_selection_qini_validation": {
+    "T-learner": 0.01835,
+    "S-learner": 0.01911,
+    "X-learner": 0.01928
+  },
+  "uplift_spearman_vs_truth": 0.8402,
+  "share_test_customers_true_uplift_negative": 0.1753,
+  "budgets": [
+    {
+      "budget_fraction": 0.1,
+      "budget": 5418.07,
+      "policies": {
+        "random": {
+          "customers_targeted": 141,
+          "offer_liability": 5415.15,
+          "true_net_value": 5604.54,
+          "customers_saved": 14.4,
+          "share_sleeping_dogs": 0.227
+        },
+        "churn_probability": {
+          "customers_targeted": 109,
+          "offer_liability": 5417.31,
+          "true_net_value": 27084.15,
+          "customers_saved": 39.4,
+          "share_sleeping_dogs": 0.0
+        },
+        "churn_prob_x_ltv (previous)": {
+          "customers_targeted": 95,
+          "offer_liability": 5415.6,
+          "true_net_value": 28202.59,
+          "customers_saved": 32.2,
+          "share_sleeping_dogs": 0.0
+        },
+        "expected_value_uplift (new)": {
+          "customers_targeted": 120,
+          "offer_liability": 5417.94,
+          "true_net_value": 27763.51,
+          "customers_saved": 41.9,
+          "share_sleeping_dogs": 0.0
+        },
+        "oracle (true uplift)": {
+          "customers_targeted": 121,
+          "offer_liability": 5413.32,
+          "true_net_value": 31302.75,
+          "customers_saved": 46.8,
+          "share_sleeping_dogs": 0.0
+        }
+      },
+      "ev_vs_previous_lift_pct": -1.6
+    },
+    {
+      "budget_fraction": 0.25,
+      "budget": 13545.18,
+      "policies": {
+        "random": {
+          "customers_targeted": 336,
+          "offer_liability": 13542.12,
+          "true_net_value": 17148.66,
+          "customers_saved": 39.1,
+          "share_sleeping_dogs": 0.188
+        },
+        "churn_probability": {
+          "customers_targeted": 289,
+          "offer_liability": 13543.68,
+          "true_net_value": 60224.6,
+          "customers_saved": 93.7,
+          "share_sleeping_dogs": 0.0
+        },
+        "churn_prob_x_ltv (previous)": {
+          "customers_targeted": 253,
+          "offer_liability": 13538.76,
+          "true_net_value": 56582.74,
+          "customers_saved": 73.8,
+          "share_sleeping_dogs": 0.0
+        },
+        "expected_value_uplift (new)": {
+          "customers_targeted": 299,
+          "offer_liability": 13544.49,
+          "true_net_value": 58089.25,
+          "customers_saved": 91.6,
+          "share_sleeping_dogs": 0.0
+        },
+        "oracle (true uplift)": {
+          "customers_targeted": 302,
+          "offer_liability": 13539.9,
+          "true_net_value": 62953.89,
+          "customers_saved": 99.5,
+          "share_sleeping_dogs": 0.0
+        }
+      },
+      "ev_vs_previous_lift_pct": 2.7
+    },
+    {
+      "budget_fraction": 0.5,
+      "budget": 27090.36,
+      "policies": {
+        "random": {
+          "customers_targeted": 693,
+          "offer_liability": 27087.6,
+          "true_net_value": 34145.58,
+          "customers_saved": 81.2,
+          "share_sleeping_dogs": 0.175
+        },
+        "churn_probability": {
+          "customers_targeted": 610,
+          "offer_liability": 27083.43,
+          "true_net_value": 87171.25,
+          "customers_saved": 150.4,
+          "share_sleeping_dogs": 0.002
+        },
+        "churn_prob_x_ltv (previous)": {
+          "customers_targeted": 548,
+          "offer_liability": 27082.83,
+          "true_net_value": 82258.3,
+          "customers_saved": 131.9,
+          "share_sleeping_dogs": 0.009
+        },
+        "expected_value_uplift (new)": {
+          "customers_targeted": 625,
+          "offer_liability": 27082.53,
+          "true_net_value": 84449.77,
+          "customers_saved": 145.7,
+          "share_sleeping_dogs": 0.0
+        },
+        "oracle (true uplift)": {
+          "customers_targeted": 636,
+          "offer_liability": 27080.04,
+          "true_net_value": 89118.3,
+          "customers_saved": 155.0,
+          "share_sleeping_dogs": 0.0
+        }
+      },
+      "ev_vs_previous_lift_pct": 2.7
+    }
+  ]
+}

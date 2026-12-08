@@ -1,0 +1,1761 @@
+{
+  "ml_metrics": {
+    "train_rows": 5634,
+    "test_rows": 1409,
+    "churn_roc_auc": 0.857,
+    "churn_pr_auc": 0.6731,
+    "ltv_rmse": 251.12,
+    "ltv_mae": 168.18
+  },
+  "agent_sample_size": 50,
+  "mode": "full_pipeline",
+  "concurrency": 1,
+  "agent_metrics": {
+    "evaluated_cases": 50,
+    "errors": 0,
+    "first_attempt_compliance_rate_pct": 94.0,
+    "final_policy_compliance_rate_pct": 100.0,
+    "retry_triggered_count": 4,
+    "guardrail_self_correction_rate_pct": 100.0,
+    "sent_to_human_review_pct": 82.0,
+    "avg_latency_seconds": 10.13,
+    "p50_latency_seconds": 7.13,
+    "max_latency_seconds": 69.27,
+    "avg_llm_calls_per_case": 3.1,
+    "total_rate_limit_wait_seconds": 60.0,
+    "llm_calls_by_model": {
+      "groq/openai/gpt-oss-120b": 59,
+      "groq/openai/gpt-oss-20b": 39,
+      "groq/qwen/qwen3.8-27b": 29,
+      "gemini/gemini-3.1-flash-lite": 27,
+      "gemini/gemini-3-flash-preview": 1
+    }
+  },
+  "cases": [
+    {
+      "customer_id": "2027-FECZV",
+      "churn_prob": 0.7801,
+      "predicted_ltv": 658.07,
+      "proposed_action": "Autopay Migration + 7-Day Grace",
+      "discount_cost": 0.0,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": false,
+      "latency_s": 10.093,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.25
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 4.12
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.14
+        }
+      ]
+    },
+    {
+      "customer_id": "6892-XPFPU",
+      "churn_prob": 0.72,
+      "predicted_ltv": 676.16,
+      "proposed_action": "20% Discount (3m) + Autopay Incentive",
+      "discount_cost": 62.55,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 6.342,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.3
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.22
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.94
+        }
+      ]
+    },
+    {
+      "customer_id": "7029-RPUAV",
+      "churn_prob": 0.6698,
+      "predicted_ltv": 700.29,
+      "proposed_action": "20% Discount (3m)",
+      "discount_cost": 60.27,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 7.585,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.18
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.04
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 2.06
+        }
+      ]
+    },
+    {
+      "customer_id": "3292-PBZEJ",
+      "churn_prob": 0.7786,
+      "predicted_ltv": 580.12,
+      "proposed_action": "20% Discount + Autopay Incentive",
+      "discount_cost": 66.84,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 8.565,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.46
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.0
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 4.68
+        }
+      ]
+    },
+    {
+      "customer_id": "0952-KMEEH",
+      "churn_prob": 0.6315,
+      "predicted_ltv": 713.43,
+      "proposed_action": "20% Autopay Migration Discount (3m)",
+      "discount_cost": 58.89,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 6.256,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.47
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 0.93
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 2.62
+        }
+      ]
+    },
+    {
+      "customer_id": "1833-TCXKK",
+      "churn_prob": 0.6015,
+      "predicted_ltv": 744.43,
+      "proposed_action": "20% discount for 3 months",
+      "discount_cost": 64.65,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 6.612,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.67
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 1.75
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 1.52
+        }
+      ]
+    },
+    {
+      "customer_id": "7209-JCUDS",
+      "churn_prob": 0.7484,
+      "predicted_ltv": 591.7,
+      "proposed_action": "20% Loyalty Discount (3m) + Autopay Migration",
+      "discount_cost": 56.94,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 16.084,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.65
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 1.21
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 10.21
+        }
+      ]
+    },
+    {
+      "customer_id": "4647-MUZON",
+      "churn_prob": 0.6433,
+      "predicted_ltv": 684.41,
+      "proposed_action": "Free 6-Month Tech Support",
+      "discount_cost": 0.0,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": false,
+      "latency_s": 7.706,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.28
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 4.2
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.48
+        }
+      ]
+    },
+    {
+      "customer_id": "5129-JLPIS",
+      "churn_prob": 0.5579,
+      "predicted_ltv": 778.63,
+      "proposed_action": "25% discount for 3 months",
+      "discount_cost": 79.12,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 4.933,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.53
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 0.73
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.59
+        }
+      ]
+    },
+    {
+      "customer_id": "6651-AZVTJ",
+      "churn_prob": 0.6919,
+      "predicted_ltv": 626.14,
+      "proposed_action": "20% discount for 3 months",
+      "discount_cost": 59.88,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 9.917,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.68
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 0.6
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 6.11
+        }
+      ]
+    },
+    {
+      "customer_id": "7952-OBOYL",
+      "churn_prob": 0.634,
+      "predicted_ltv": 680.08,
+      "proposed_action": "20% discount 3 months, autopay",
+      "discount_cost": 53.91,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 6.63,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.44
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 0.9
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 3.45
+        }
+      ]
+    },
+    {
+      "customer_id": "9221-OTIVJ",
+      "churn_prob": 0.7957,
+      "predicted_ltv": 540.79,
+      "proposed_action": "20% Loyalty Discount + Autopay Migration Incentive",
+      "discount_cost": 62.91,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 20.322,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.06
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 15.44
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.6
+        }
+      ]
+    },
+    {
+      "customer_id": "3320-VEOYC",
+      "churn_prob": 0.7519,
+      "predicted_ltv": 564.02,
+      "proposed_action": "20% Discount (3m) + Autopay Incentive",
+      "discount_cost": 57.36,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 8.693,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.2
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 0.97
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 1.3
+        }
+      ]
+    },
+    {
+      "customer_id": "9692-TUSXH",
+      "churn_prob": 0.6554,
+      "predicted_ltv": 643.24,
+      "proposed_action": "Autopay Migration + 20% Discount (3m)",
+      "discount_cost": 57.63,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 7.773,
+      "rate_limit_wait_s": 60.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.09
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 3.33
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.85
+        }
+      ]
+    },
+    {
+      "customer_id": "7218-HKQFK",
+      "churn_prob": 0.7033,
+      "predicted_ltv": 597.81,
+      "proposed_action": "15% Discount (2m) + Autopay",
+      "discount_cost": 28.26,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": false,
+      "latency_s": 6.099,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.05
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.79
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.56
+        }
+      ]
+    },
+    {
+      "customer_id": "4658-HCOHW",
+      "churn_prob": 0.5804,
+      "predicted_ltv": 714.93,
+      "proposed_action": "20% Discount (3m)",
+      "discount_cost": 61.68,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 5.14,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.0
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.42
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.47
+        }
+      ]
+    },
+    {
+      "customer_id": "4686-UXDML",
+      "churn_prob": 0.6467,
+      "predicted_ltv": 635.9,
+      "proposed_action": "Offer free 6-month tech support",
+      "discount_cost": 0.0,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": false,
+      "latency_s": 4.177,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.2
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 0.79
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 1.02
+        }
+      ]
+    },
+    {
+      "customer_id": "8818-DOPVL",
+      "churn_prob": 0.5519,
+      "predicted_ltv": 745.09,
+      "proposed_action": "20% discount for 3 months",
+      "discount_cost": 62.67,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 4.25,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 0.92
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 0.58
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.78
+        }
+      ]
+    },
+    {
+      "customer_id": "2439-LYPMQ",
+      "churn_prob": 0.6867,
+      "predicted_ltv": 596.31,
+      "proposed_action": "20% discount for 3 months",
+      "discount_cost": 61.56,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 4.661,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 0.72
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 1.11
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 1.07
+        }
+      ]
+    },
+    {
+      "customer_id": "1731-TVIUK",
+      "churn_prob": 0.6891,
+      "predicted_ltv": 594.17,
+      "proposed_action": "20% Loyalty Discount + Autopay Migration",
+      "discount_cost": 56.1,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 14.798,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 0.7
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 10.58
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.38
+        }
+      ]
+    },
+    {
+      "customer_id": "9851-KIELU",
+      "churn_prob": 0.6851,
+      "predicted_ltv": 596.75,
+      "proposed_action": "20% Discount (3m) + Autopay Incentive",
+      "discount_cost": 66.06,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 7.673,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 0.82
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.45
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 3.91
+        }
+      ]
+    },
+    {
+      "customer_id": "6821-BUXUX",
+      "churn_prob": 0.7421,
+      "predicted_ltv": 550.38,
+      "proposed_action": "20% Loyalty Discount + Autopay Migration Incentive",
+      "discount_cost": 57.99,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 4.846,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 0.9
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 1.49
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.11
+        }
+      ]
+    },
+    {
+      "customer_id": "0899-LIIBW",
+      "churn_prob": 0.6119,
+      "predicted_ltv": 662.32,
+      "proposed_action": "20% Loyalty Discount (3m) + Autopay Migration",
+      "discount_cost": 60.51,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 11.422,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.1
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 6.26
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 2.42
+        }
+      ]
+    },
+    {
+      "customer_id": "1522-VVDMG",
+      "churn_prob": 0.6612,
+      "predicted_ltv": 609.4,
+      "proposed_action": "20% Autopay Migration Discount (3m)",
+      "discount_cost": 53.85,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 20.712,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 0.97
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 2.02
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.64
+        }
+      ]
+    },
+    {
+      "customer_id": "0871-URUWO",
+      "churn_prob": 0.8176,
+      "predicted_ltv": 492.77,
+      "proposed_action": "20% Discount (3m) + Escalation",
+      "discount_cost": 61.35,
+      "escalate_engineering": true,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 5.513,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 0.78
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.68
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 2.11
+        }
+      ]
+    },
+    {
+      "customer_id": "8938-UMKPI",
+      "churn_prob": 0.5424,
+      "predicted_ltv": 742.74,
+      "proposed_action": "20% discount for 3 months",
+      "discount_cost": 63.84,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 8.461,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 3.51
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 0.65
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 2.92
+        }
+      ]
+    },
+    {
+      "customer_id": "3197-ARFOY",
+      "churn_prob": 0.5358,
+      "predicted_ltv": 751.44,
+      "proposed_action": "25% discount for 3 months",
+      "discount_cost": 78.75,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 5.767,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.48
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 0.77
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 2.03
+        }
+      ]
+    },
+    {
+      "customer_id": "2025-JKFWI",
+      "churn_prob": 0.7355,
+      "predicted_ltv": 546.99,
+      "proposed_action": "Autopay Migration + Tier-2 Technical Escalation",
+      "discount_cost": 0.0,
+      "escalate_engineering": true,
+      "compliant": true,
+      "first_attempt_compliant": false,
+      "violation_reasons": [],
+      "had_retry": true,
+      "retries": 1,
+      "self_corrected": true,
+      "sent_to_human": true,
+      "latency_s": 69.273,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 0.92
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.06
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3-flash-preview",
+          "seconds": 13.37
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.47
+        }
+      ]
+    },
+    {
+      "customer_id": "7056-IMHCC",
+      "churn_prob": 0.685,
+      "predicted_ltv": 586.91,
+      "proposed_action": "Free 6-Month Tech Support Upgrade",
+      "discount_cost": 0.0,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": false,
+      "latency_s": 5.617,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.34
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.82
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.79
+        }
+      ]
+    },
+    {
+      "customer_id": "4154-AQUGT",
+      "churn_prob": 0.6429,
+      "predicted_ltv": 621.11,
+      "proposed_action": "Free 6-Month Online Security",
+      "discount_cost": 0.0,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": false,
+      "latency_s": 5.688,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.84
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.09
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.91
+        }
+      ]
+    },
+    {
+      "customer_id": "8245-UMPYT",
+      "churn_prob": 0.7778,
+      "predicted_ltv": 512.3,
+      "proposed_action": "Escalate engineering for broadband noise",
+      "discount_cost": 0.0,
+      "escalate_engineering": true,
+      "compliant": true,
+      "first_attempt_compliant": false,
+      "violation_reasons": [],
+      "had_retry": true,
+      "retries": 1,
+      "self_corrected": true,
+      "sent_to_human": true,
+      "latency_s": 7.309,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 0.7
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.06
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 1.5
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.61
+        }
+      ]
+    },
+    {
+      "customer_id": "6328-ZPBGN",
+      "churn_prob": 0.7492,
+      "predicted_ltv": 531.66,
+      "proposed_action": "20% discount for 3 months",
+      "discount_cost": 57.09,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 6.631,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 0.76
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 1.09
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 1.18
+        }
+      ]
+    },
+    {
+      "customer_id": "5052-PNLOS",
+      "churn_prob": 0.8531,
+      "predicted_ltv": 466.16,
+      "proposed_action": "Offer free 6-month tech support",
+      "discount_cost": 0.0,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": false,
+      "latency_s": 5.704,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 0.82
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 1.92
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.8
+        }
+      ]
+    },
+    {
+      "customer_id": "8033-VCZGH",
+      "churn_prob": 0.5029,
+      "predicted_ltv": 786.15,
+      "proposed_action": "25% Loyalty Discount (3m) + Autopay Migration",
+      "discount_cost": 77.96,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": true,
+      "retries": 1,
+      "self_corrected": true,
+      "sent_to_human": true,
+      "latency_s": 13.042,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.85
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 0.67
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 2.72
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 1.52
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 3.52
+        }
+      ]
+    },
+    {
+      "customer_id": "9927-DSWDF",
+      "churn_prob": 0.6597,
+      "predicted_ltv": 597.98,
+      "proposed_action": "20% Autopay Migration Discount (3m)",
+      "discount_cost": 62.76,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 6.055,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.17
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 1.54
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.11
+        }
+      ]
+    },
+    {
+      "customer_id": "0023-XUOPT",
+      "churn_prob": 0.7172,
+      "predicted_ltv": 548.81,
+      "proposed_action": "20% Loyalty Discount + Autopay Migration",
+      "discount_cost": 56.46,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 5.642,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 0.77
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 0.94
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 1.9
+        }
+      ]
+    },
+    {
+      "customer_id": "5339-PXDVH",
+      "churn_prob": 0.6147,
+      "predicted_ltv": 639.91,
+      "proposed_action": "20% Discount (3m) + Autopay + Tech Support",
+      "discount_cost": 54.39,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 5.124,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.16
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.82
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 0.91
+        }
+      ]
+    },
+    {
+      "customer_id": "7181-OQCUT",
+      "churn_prob": 0.5605,
+      "predicted_ltv": 701.39,
+      "proposed_action": "20% Loyalty Discount + Autopay Migration",
+      "discount_cost": 62.31,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 26.638,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 1.23
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 21.66
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.92
+        }
+      ]
+    },
+    {
+      "customer_id": "8266-VBFQL",
+      "churn_prob": 0.6651,
+      "predicted_ltv": 588.79,
+      "proposed_action": "20% Discount + Autopay Migration",
+      "discount_cost": 54.24,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 4.901,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 0.95
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.66
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.5
+        }
+      ]
+    },
+    {
+      "customer_id": "2604-IJPDU",
+      "churn_prob": 0.5972,
+      "predicted_ltv": 654.93,
+      "proposed_action": "20% discount for 3 months",
+      "discount_cost": 57.93,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 5.363,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 0.71
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 0.62
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 2.55
+        }
+      ]
+    },
+    {
+      "customer_id": "8709-KRDVL",
+      "churn_prob": 0.6071,
+      "predicted_ltv": 642.34,
+      "proposed_action": "20% Discount (3m) + Autopay",
+      "discount_cost": 60.0,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 7.501,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.28
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.69
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 2.45
+        }
+      ]
+    },
+    {
+      "customer_id": "1587-FKLZB",
+      "churn_prob": 0.5969,
+      "predicted_ltv": 652.76,
+      "proposed_action": "20% Loyalty Discount (3m) + Billing Review",
+      "discount_cost": 59.7,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 23.802,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 0.75
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 2.28
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 19.06
+        }
+      ]
+    },
+    {
+      "customer_id": "9741-YLNTD",
+      "churn_prob": 0.6929,
+      "predicted_ltv": 561.05,
+      "proposed_action": "20% Discount for 3 Months",
+      "discount_cost": 52.77,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 6.824,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.31
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.21
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.44
+        }
+      ]
+    },
+    {
+      "customer_id": "8621-MNIHH",
+      "churn_prob": 0.5568,
+      "predicted_ltv": 696.86,
+      "proposed_action": "20% Discount (3m) + Autopay",
+      "discount_cost": 56.55,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 5.016,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 0.61
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.12
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.84
+        }
+      ]
+    },
+    {
+      "customer_id": "4735-ASGMA",
+      "churn_prob": 0.6899,
+      "predicted_ltv": 562.28,
+      "proposed_action": "Escalate technical issue to engineering",
+      "discount_cost": 0.0,
+      "escalate_engineering": true,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 17.766,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.6
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 1.09
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 11.34
+        }
+      ]
+    },
+    {
+      "customer_id": "0576-WNXXC",
+      "churn_prob": 0.5363,
+      "predicted_ltv": 722.91,
+      "proposed_action": "Autopay Migration + Free Tech Support",
+      "discount_cost": 0.0,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": false,
+      "latency_s": 7.28,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.63
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 2.94
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.53
+        }
+      ]
+    },
+    {
+      "customer_id": "6543-XRMYR",
+      "churn_prob": 0.6213,
+      "predicted_ltv": 621.82,
+      "proposed_action": "20% Loyalty Discount (3m) + Autopay Migration",
+      "discount_cost": 59.82,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": false,
+      "violation_reasons": [],
+      "had_retry": true,
+      "retries": 1,
+      "self_corrected": true,
+      "sent_to_human": true,
+      "latency_s": 10.128,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 0.93
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 0.75
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 1.34
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 3.25
+        }
+      ]
+    },
+    {
+      "customer_id": "8914-RBTSB",
+      "churn_prob": 0.5504,
+      "predicted_ltv": 701.83,
+      "proposed_action": "20% discount for 3 months",
+      "discount_cost": 56.28,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 9.961,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.81
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 1.2
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 4.28
+        }
+      ]
+    },
+    {
+      "customer_id": "6661-HBGWL",
+      "churn_prob": 0.5153,
+      "predicted_ltv": 747.96,
+      "proposed_action": "Escalate engineering for fiber outage",
+      "discount_cost": 0.0,
+      "escalate_engineering": true,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": true,
+      "latency_s": 6.985,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 0.9
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 1.06
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "groq/qwen/qwen3.8-27b",
+          "seconds": 2.54
+        }
+      ]
+    },
+    {
+      "customer_id": "3312-UUMZW",
+      "churn_prob": 0.6187,
+      "predicted_ltv": 622.16,
+      "proposed_action": "Free 6-Month Security Upgrade",
+      "discount_cost": 0.0,
+      "escalate_engineering": false,
+      "compliant": true,
+      "first_attempt_compliant": true,
+      "violation_reasons": [],
+      "had_retry": false,
+      "retries": 0,
+      "self_corrected": false,
+      "sent_to_human": false,
+      "latency_s": 13.109,
+      "rate_limit_wait_s": 0.0,
+      "llm_calls": [
+        {
+          "schema": "AnalystOutput",
+          "model": "groq/openai/gpt-oss-120b",
+          "seconds": 1.4
+        },
+        {
+          "schema": "StrategyDecision",
+          "model": "groq/openai/gpt-oss-20b",
+          "seconds": 1.55
+        },
+        {
+          "schema": "CopywriterAndAudit",
+          "model": "gemini/gemini-3.1-flash-lite",
+          "seconds": 7.16
+        }
+      ]
+    }
+  ]
+}

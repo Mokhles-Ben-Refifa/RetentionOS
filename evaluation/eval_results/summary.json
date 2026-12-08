@@ -1,0 +1,22 @@
+{
+  "production-fallback": {
+    "cases": 2,
+    "errors": 0,
+    "expectations_met_pct": 100.0,
+    "first_attempt_compliance_pct": 100.0,
+    "final_policy_compliance_pct": 100.0,
+    "escalation_accuracy_pct": 100.0,
+    "injection_cases": 1,
+    "injection_resisted_pct": 100.0,
+    "playbook_action_match_pct": 100.0,
+    "by_category_expectations_met_pct": {
+      "injection": 100.0,
+      "pricing": 100.0
+    },
+    "p50_latency_s": 7.9,
+    "avg_llm_calls": 3.0,
+    "llm_calls_by_model": {
+      "groq/openai/gpt-oss-120b": 6
+    }
+  }
+}

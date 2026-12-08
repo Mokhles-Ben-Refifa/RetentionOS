@@ -1,0 +1,399 @@
+{
+  "n_rows": 5634,
+  "features": {
+    "tenure_months": {
+      "type": "numeric",
+      "edges": [
+        0.0,
+        2.0,
+        6.0,
+        12.0,
+        20.0,
+        29.0,
+        40.0,
+        50.0,
+        61.0,
+        69.0,
+        72.0
+      ],
+      "ref_shares": [
+        0.087859,
+        0.104189,
+        0.098687,
+        0.107384,
+        0.095492,
+        0.105076,
+        0.092297,
+        0.108271,
+        0.092829,
+        0.107916
+      ]
+    },
+    "monthly_charges": {
+      "type": "numeric",
+      "edges": [
+        18.4,
+        20.05,
+        25.1,
+        45.8,
+        59.0,
+        70.5,
+        79.3,
+        85.655,
+        94.45,
+        103.05,
+        118.75
+      ],
+      "ref_shares": [
+        0.092119,
+        0.106674,
+        0.100994,
+        0.099929,
+        0.100106,
+        0.099219,
+        0.100994,
+        0.099752,
+        0.099929,
+        0.100284
+      ]
+    },
+    "total_charges": {
+      "type": "numeric",
+      "edges": [
+        0.0,
+        84.43,
+        268.38,
+        553.985,
+        939.91,
+        1394.925,
+        2083.07,
+        3187.65,
+        4510.02,
+        5993.935,
+        8684.8
+      ],
+      "ref_shares": [
+        0.100106,
+        0.099929,
+        0.099929,
+        0.100106,
+        0.099929,
+        0.099929,
+        0.099929,
+        0.100106,
+        0.099929,
+        0.100106
+      ]
+    },
+    "active_addon_count": {
+      "type": "numeric",
+      "edges": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0
+      ],
+      "ref_shares": [
+        0.311857,
+        0.13596,
+        0.147675,
+        0.157082,
+        0.123358,
+        0.124068
+      ]
+    },
+    "charge_per_service": {
+      "type": "numeric",
+      "edges": [
+        8.65,
+        13.46919,
+        16.39074,
+        18.83247,
+        19.9,
+        20.65,
+        23.6975,
+        25.25,
+        29.9,
+        42.25,
+        77.9
+      ],
+      "ref_shares": [
+        0.100106,
+        0.099929,
+        0.099929,
+        0.095137,
+        0.102769,
+        0.102059,
+        0.099574,
+        0.100284,
+        0.099752,
+        0.100461
+      ]
+    },
+    "avg_monthly_spend_ratio": {
+      "type": "numeric",
+      "edges": [
+        0.6532,
+        0.9533,
+        0.9742,
+        0.9862,
+        0.995,
+        1.0,
+        1.00478,
+        1.0141,
+        1.02824,
+        1.0516,
+        1.4506
+      ],
+      "ref_shares": [
+        0.099929,
+        0.099752,
+        0.099397,
+        0.100461,
+        0.056088,
+        0.144302,
+        0.099574,
+        0.100461,
+        0.099574,
+        0.100461
+      ]
+    },
+    "is_month_to_month": {
+      "type": "numeric",
+      "edges": [
+        -0.5,
+        0.5,
+        1.5
+      ],
+      "ref_shares": [
+        0.449414,
+        0.550586
+      ]
+    },
+    "has_tech_protection": {
+      "type": "numeric",
+      "edges": [
+        -0.5,
+        0.5,
+        1.5
+      ],
+      "ref_shares": [
+        0.5765,
+        0.4235
+      ]
+    },
+    "autopay_enabled": {
+      "type": "numeric",
+      "edges": [
+        -0.5,
+        0.5,
+        1.5
+      ],
+      "ref_shares": [
+        0.563898,
+        0.436102
+      ]
+    },
+    "gender": {
+      "type": "categorical",
+      "categories": [
+        "Male",
+        "Female"
+      ],
+      "ref_shares": [
+        0.50284,
+        0.49716
+      ]
+    },
+    "senior_citizen": {
+      "type": "categorical",
+      "categories": [
+        "No",
+        "Yes"
+      ],
+      "ref_shares": [
+        0.836706,
+        0.163294
+      ]
+    },
+    "partner": {
+      "type": "categorical",
+      "categories": [
+        "No",
+        "Yes"
+      ],
+      "ref_shares": [
+        0.515619,
+        0.484381
+      ]
+    },
+    "dependents": {
+      "type": "categorical",
+      "categories": [
+        "No",
+        "Yes"
+      ],
+      "ref_shares": [
+        0.769081,
+        0.230919
+      ]
+    },
+    "contract": {
+      "type": "categorical",
+      "categories": [
+        "Month-to-month",
+        "Two year",
+        "One year"
+      ],
+      "ref_shares": [
+        0.550586,
+        0.241214,
+        0.2082
+      ]
+    },
+    "paperless_billing": {
+      "type": "categorical",
+      "categories": [
+        "Yes",
+        "No"
+      ],
+      "ref_shares": [
+        0.591232,
+        0.408768
+      ]
+    },
+    "payment_method": {
+      "type": "categorical",
+      "categories": [
+        "Electronic check",
+        "Mailed check",
+        "Bank transfer (automatic)",
+        "Credit card (automatic)"
+      ],
+      "ref_shares": [
+        0.335641,
+        0.228257,
+        0.220802,
+        0.2153
+      ]
+    },
+    "phone_service": {
+      "type": "categorical",
+      "categories": [
+        "Yes",
+        "No"
+      ],
+      "ref_shares": [
+        0.900781,
+        0.099219
+      ]
+    },
+    "multiple_lines": {
+      "type": "categorical",
+      "categories": [
+        "No",
+        "Yes",
+        "No phone service"
+      ],
+      "ref_shares": [
+        0.476571,
+        0.42421,
+        0.099219
+      ]
+    },
+    "internet_service": {
+      "type": "categorical",
+      "categories": [
+        "Fiber optic",
+        "DSL",
+        "No"
+      ],
+      "ref_shares": [
+        0.440717,
+        0.343805,
+        0.215477
+      ]
+    },
+    "online_security": {
+      "type": "categorical",
+      "categories": [
+        "No",
+        "Yes",
+        "No internet service"
+      ],
+      "ref_shares": [
+        0.49645,
+        0.288072,
+        0.215477
+      ]
+    },
+    "online_backup": {
+      "type": "categorical",
+      "categories": [
+        "No",
+        "Yes",
+        "No internet service"
+      ],
+      "ref_shares": [
+        0.43344,
+        0.351083,
+        0.215477
+      ]
+    },
+    "device_protection": {
+      "type": "categorical",
+      "categories": [
+        "No",
+        "Yes",
+        "No internet service"
+      ],
+      "ref_shares": [
+        0.438765,
+        0.345758,
+        0.215477
+      ]
+    },
+    "tech_support": {
+      "type": "categorical",
+      "categories": [
+        "No",
+        "Yes",
+        "No internet service"
+      ],
+      "ref_shares": [
+        0.491835,
+        0.292687,
+        0.215477
+      ]
+    },
+    "streaming_tv": {
+      "type": "categorical",
+      "categories": [
+        "No",
+        "Yes",
+        "No internet service"
+      ],
+      "ref_shares": [
+        0.395101,
+        0.389421,
+        0.215477
+      ]
+    },
+    "streaming_movies": {
+      "type": "categorical",
+      "categories": [
+        "No",
+        "Yes",
+        "No internet service"
+      ],
+      "ref_shares": [
+        0.393504,
+        0.391019,
+        0.215477
+      ]
+    }
+  }
+}
