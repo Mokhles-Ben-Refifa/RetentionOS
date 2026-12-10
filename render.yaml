@@ -1,0 +1,23 @@
+# Render Blueprint: free public demo (Dashboard -> New -> Blueprint -> pick this repo).
+# Secrets marked sync: false are asked for once, in the Render dashboard.
+services:
+  - type: web
+    name: retentionos
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DEMO_MODE
+        value: "1"
+      - key: DEMO_RUNS_PER_HOUR
+        value: "5"
+      - key: DEMO_RUNS_PER_DAY
+        value: "150"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: API_KEY
+        sync: false
