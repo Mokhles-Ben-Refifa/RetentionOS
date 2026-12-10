@@ -61,7 +61,7 @@ export default function InboxPage({ onInvestigate, onRefreshStatus }: InboxPageP
         edited_email: editedEmail,
       });
       setBanner(
-        `Thread ${selected.thread_id} (${selected.customer_id}) marked ${res.approval_status.toUpperCase()} — Audit Action #${res.action_id}.`
+        `Thread ${selected.thread_id} (${selected.customer_id}) marked ${res.approval_status.toUpperCase()}. Audit Action #${res.action_id}.`
       );
       await loadInbox();
       onRefreshStatus();

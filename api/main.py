@@ -327,7 +327,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Autonomous Customer Churn & Retention Engine",
+    title="RetentionOS | Autonomous Churn & Retention Engine",
     version="2.0.0",
     lifespan=lifespan,
 )

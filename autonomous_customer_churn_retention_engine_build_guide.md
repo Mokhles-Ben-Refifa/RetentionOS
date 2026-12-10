@@ -117,7 +117,7 @@ autonomous-churn-retention/
 ### Step 2: Data Preparation & Knowledge Base (Day 1 - Afternoon)
 
 1. **Tabular Churn Data (`data/prepare_dataset.py`):**
-   * Use the **IBM Telco Customer Churn** or **Kaggle SaaS Subscription Churn** dataset (~7,000–10,000 rows).
+   * Use the **IBM Telco Customer Churn** or **Kaggle SaaS Subscription Churn** dataset (~7,000-10,000 rows).
    * Engineer realistic behavioral features:
      * `usage_drop_ratio` (current week sessions vs. 4-week rolling average)
      * `failed_payment_count` (last 30 days)
@@ -176,17 +176,17 @@ Use **`gemini-2.5-flash`** via `ChatGoogleGenerativeAI` with **structured output
    ```
 
 2. **Build the 4 LangGraph Nodes (`agents/nodes.py`):**
-   * **Node 1 — `behavioral_analyst`:**
+   * **Node 1: `behavioral_analyst`:**
      * Receives `shap_drivers`. Calls a read-only SQL tool to fetch the user's `support_tickets` and recent `users` metrics from PostgreSQL.
      * Summarizes the root cause in 3 bullet points.
-   * **Node 2 — `retention_strategist`:**
+   * **Node 2: `retention_strategist`:**
      * Queries ChromaDB (`data/playbook/`) using the root cause summary.
      * Uses Gemini (`temperature=0.1`) with Pydantic structured output (`ActionType`, `DiscountPercent`, `EscalateEngineering`, `Reasoning`) to pick the exact policy-compliant intervention.
-   * **Node 3 — `copywriter_and_guardrail`:**
+   * **Node 3: `copywriter_and_guardrail`:**
      * Drafts the personalized customer email and internal ticket escalation note.
      * Runs a deterministic + LLM guardrail check: verifies `discount_cost <= 0.25 * predicted_ltv`, checks for hallucinated promises, and sets `guardrail_passed = True/False`.
      * *Conditional Edge:* If `guardrail_passed == False`, loop back to `retention_strategist` (max 2 retries) with `guardrail_notes` to self-correct!
-   * **Node 4 — `human_approval_gate`:**
+   * **Node 4: `human_approval_gate`:**
      * Configure `graph.compile(checkpointer=MemorySaver(), interrupt_before=["human_approval_gate"])`.
      * Pauses execution whenever `discount_cost > $25` or `EscalateEngineering == True`, waiting for the UI button click.
 
@@ -219,10 +219,10 @@ Build `app.py` with 3 clean sections so anyone visiting your Hugging Face Space 
 1. **Left Sidebar:**
    * Filter high-risk customers by minimum Churn Risk (`>70%`) and minimum LTV (`>$300`).
    * Select a customer (e.g., `User #1042 - High Risk / Bug Friction`).
-2. **Main Dashboard (Top Half — ML & SHAP):**
+2. **Main Dashboard (Top Half: ML & SHAP):**
    * KPI Cards: **Churn Risk (`87%`)**, **Predicted LTV (`$620`)**, **Max Allowed Retention Budget (`$155`)**.
    * **Plotly Horizontal Bar Chart** of SHAP values (red bars = pushing toward churn, blue bars = retention factors).
-3. **Main Dashboard (Bottom Half — Live Multi-Agent Execution):**
+3. **Main Dashboard (Bottom Half: Live Multi-Agent Execution):**
    * **"Run Retention Agents"** button.
    * Expandable step-by-step trace cards (`st.status`) showing:
      1. *Analyst Agent SQL Findings* (raw support ticket retrieved)
@@ -245,7 +245,7 @@ Build `app.py` with 3 clean sections so anyone visiting your Hugging Face Space 
 
 ## 5. CV Entry (Copy-Paste Ready)
 
-> **Autonomous Customer Churn & Retention Engine (ML + LangGraph)** — *GitHub | Live Demo*
+> **Autonomous Customer Churn & Retention Engine (ML + LangGraph)**, *GitHub | Live Demo*
 > * Built an end-to-end retention platform combining **LightGBM** churn/LTV prediction (**SHAP** explainability) with a **LangGraph** multi-agent workflow (**Gemini 2.5 Flash**) to diagnose churn drivers and generate policy-compliant interventions.
 > * Orchestrated Analyst, Strategist, and self-correcting Guardrail agents querying **PostgreSQL** telemetry and playbook **RAG** (**ChromaDB**), enforcing LTV margin caps with stateful human-in-the-loop approval.
 > * Achieved **0.88 ROC-AUC** on churn prediction and **94% policy-compliance accuracy** across 100 test customer interventions (**<3.2s** avg latency), instrumented with **FastAPI**, **Docker**, and **Langfuse**.

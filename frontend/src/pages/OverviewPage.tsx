@@ -207,7 +207,7 @@ export default function OverviewPage({ onNavigate }: OverviewPageProps) {
             </div>
             <div>
               <h3 className="text-sm font-semibold text-white">
-                Production ML Validation (Held-Out 20% Test Split — Zero Leakage)
+                Production ML Validation (Held-Out 20% Test Split, Zero Leakage)
               </h3>
               <p className="text-xs text-slate-400">
                 Trained on {data.ml_metrics.train_rows ?? 5634} rows, evaluated on{" "}

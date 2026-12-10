@@ -216,7 +216,7 @@ export default function ModelMetricsPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 lg:col-span-2">
           <h2 className="text-sm font-semibold text-white">
-            ROC Curve — Model A (Churn Classifier)
+            ROC Curve: Model A (Churn Classifier)
           </h2>
           <p className="mb-3 text-xs text-slate-400">
             True Positive Rate vs False Positive Rate compared to random baseline (AUC = {metrics.churn_roc_auc.toFixed(4)}).
