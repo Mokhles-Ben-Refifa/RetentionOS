@@ -55,7 +55,7 @@ def test_unknown_thread_404(client):
 
 def test_api_key_required_when_configured(client, monkeypatch):
     monkeypatch.setattr(main, "API_KEY", "s3cret")
-    assert client.get("/auth/status").json() == {"auth_required": True}
+    assert client.get("/auth/status").json() == {"auth_required": True, "demo_mode": False}
     assert client.post("/retention/approve/x", json={"approved": True}).status_code == 401
     wrong = client.post("/retention/approve/x", json={"approved": True}, headers={"X-API-Key": "nope"})
     assert wrong.status_code == 401

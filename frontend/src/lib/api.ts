@@ -38,6 +38,30 @@ function withApiKey(init?: RequestInit): RequestInit {
   return { ...init, headers: { ...(init?.headers ?? {}), "X-API-Key": key } };
 }
 
+export interface AuthStatus {
+  auth_required: boolean;
+  demo_mode: boolean;
+  demo_runs_left?: number;
+  demo_runs_per_hour?: number;
+}
+
+/** EventSource hides HTTP status codes, so ask the server why a stream failed. */
+async function explainStreamFailure(fallback: string): Promise<string> {
+  try {
+    const s: AuthStatus = await (await fetch(`${API_BASE}/auth/status`)).json();
+    if (s.demo_mode && s.demo_runs_left === 0) {
+      return `Public demo limit reached (${s.demo_runs_per_hour} agent runs per hour per visitor, plus a daily cap). Recorded runs and all other pages stay available.`;
+    }
+    if (s.auth_required && !getApiKey()) {
+      promptForApiKey();
+      return "API key required: key saved, please run the agents again.";
+    }
+  } catch {
+    // keep fallback
+  }
+  return fallback;
+}
+
 async function requestJson<T>(path: string, init?: RequestInit, retried = false): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, withApiKey(init));
   if (res.status === 401 && !retried) {
@@ -59,6 +83,7 @@ async function requestJson<T>(path: string, init?: RequestInit, retried = false)
 
 export const api = {
   health: () => requestJson<{ status: string }>("/health"),
+  authStatus: () => requestJson<AuthStatus>("/auth/status"),
   overview: () => requestJson<DashboardOverview>("/dashboard/overview"),
   queue: (params: {
     limit?: number;
@@ -130,16 +155,12 @@ export const api = {
         } catch {
           // keep default
         }
-      } else if (!getApiKey()) {
-        fetch(`${API_BASE}/auth/status`)
-          .then((r) => r.json())
-          .then((s: { auth_required: boolean }) => {
-            if (s.auth_required) promptForApiKey();
-          })
-          .catch(() => undefined);
+        source.close();
+        onError(detail);
+        return;
       }
       source.close();
-      onError(detail);
+      explainStreamFailure(detail).then(onError);
     });
     return () => source.close();
   },
@@ -197,18 +218,9 @@ export const api = {
           handlers.onError?.("Stream execution failed.");
         }
       } else {
-        // EventSource hides HTTP status codes: check whether a key is required and missing.
-        fetch(`${API_BASE}/auth/status`)
-          .then((r) => r.json())
-          .then((s: { auth_required: boolean }) => {
-            if (s.auth_required && !getApiKey()) {
-              promptForApiKey();
-              handlers.onError?.("API key required: key saved, please run the agents again.");
-            } else {
-              handlers.onError?.("Connection to SSE stream interrupted (check the API key).");
-            }
-          })
-          .catch(() => handlers.onError?.("Connection to SSE stream interrupted."));
+        explainStreamFailure("Connection to the agent stream was interrupted.").then((d) =>
+          handlers.onError?.(d)
+        );
       }
       source.close();
     });

@@ -26,13 +26,13 @@ the root of the Space repository, next to the project files.
    ```
    The `Dockerfile` builds the React app, installs Python dependencies, and `start.sh`
    seeds SQLite and trains the models on first boot. Port 7860 is the Spaces default.
-3. In **Settings -> Variables and secrets**, add as *secrets*:
-   - `GEMINI_API_KEY` (required: playbook embeddings), `GROQ_API_KEY` (recommended)
-   - `API_KEY`: **required for a public Space.** Without it, anyone could run the agents
-     on your LLM quota and approve offers. Share it only with people you demo to.
+3. In **Settings -> Variables and secrets**:
+   - Secrets: `GEMINI_API_KEY` (required: playbook embeddings), `GROQ_API_KEY` (recommended),
+     `API_KEY` (your own key: it bypasses the demo limits).
+   - Variable `DEMO_MODE=1`: visitors can run the agents and the Arena without a key, limited
+     to `DEMO_RUNS_PER_HOUR` (default 5) runs per visitor and `DEMO_RUNS_PER_DAY` (default 150)
+     in total; every email and webhook is a dry run, even if SMTP/Resend variables are set.
    - Optional: `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST`.
-   Do **not** set SMTP/Resend/webhook secrets on a public demo: approvals then produce
-   dry-run receipts instead of sending real email.
 
 ## Notes
 

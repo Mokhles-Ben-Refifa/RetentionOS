@@ -167,6 +167,11 @@ def _split_subject_and_body(
     return fallback_subject, raw_body.strip()
 
 
+def _live_side_effects_allowed() -> bool:
+    """Public demo deployments (DEMO_MODE) never send real emails or webhooks."""
+    return os.getenv("DEMO_MODE", "").strip().lower() not in ("1", "true", "yes", "on")
+
+
 def _send_email_action(
     db: Session,
     action_id: int,
@@ -184,6 +189,12 @@ def _send_email_action(
     subject, clean_body = _split_subject_and_body(
         email_body, customer_id, fallback_subject
     )
+
+    if not _live_side_effects_allowed():
+        return _record_receipt(
+            db, action_id, customer_id, "email", "dry_run",
+            "Public demo: email logged, not sent (real delivery is disabled in DEMO_MODE).",
+        )
 
     resend_key = os.getenv("RESEND_API_KEY", "").strip()
     if resend_key and recipient:
@@ -297,7 +308,7 @@ def _send_escalation_webhook(
         f"Action: {state.get('proposed_action')} | Note: {note}"
     )
 
-    if not webhook_url:
+    if not webhook_url or not _live_side_effects_allowed():
         return _record_receipt(
             db,
             action_id,

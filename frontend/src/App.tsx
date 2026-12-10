@@ -278,6 +278,7 @@ export default function App() {
       {/* Main Content Shell */}
       <main className="flex-1 overflow-y-auto p-6 lg:p-8">
         <div className="mx-auto max-w-7xl">
+          <DemoBanner />
           {activeTab === "overview" && <OverviewPage onNavigate={setActiveTab} />}
           {activeTab === "queue" && (
             <QueuePage
@@ -323,6 +324,27 @@ export default function App() {
           {activeTab === "playbooks" && <PlaybooksPage />}
         </div>
       </main>
+    </div>
+  );
+}
+
+function DemoBanner() {
+  const [status, setStatus] = useState<{ demo_mode: boolean; demo_runs_per_hour?: number } | null>(null);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    api.authStatus().then(setStatus).catch(() => setStatus(null));
+  }, []);
+  if (!status?.demo_mode || hidden) return null;
+  return (
+    <div className="mb-6 flex items-start justify-between gap-4 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-3 text-sm text-indigo-100">
+      <p>
+        <span className="font-semibold">Live public demo.</span> Pick a customer in the Risk Queue and run the
+        agents, or start a live negotiation in the Arena ({status.demo_runs_per_hour} runs per hour per
+        visitor). Customers are synthetic, and approvals only produce dry-run receipts: no real email is sent.
+      </p>
+      <button onClick={() => setHidden(true)} className="text-indigo-300 hover:text-white" aria-label="Dismiss">
+        &times;
+      </button>
     </div>
   );
 }

@@ -14,7 +14,7 @@ import sys
 from typing import Any, Iterator, Optional
 import uuid
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -28,6 +28,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from agents.executor import execute_retention_action
+from api.demo import DemoRateLimiter, client_ip, demo_mode
 from agents.offer_text import check_terms_consistency, normalize_email_text
 from agents.negotiation import ARCHETYPES, STRATEGIES, build_persona, negotiate
 from agents.graph import get_retention_graph
@@ -76,15 +77,39 @@ ALLOWED_ORIGINS = [
 ]
 
 
+DEMO_LIMITER = DemoRateLimiter.from_env()
+
+
+def _valid_key(supplied: str) -> bool:
+    return bool(API_KEY) and secrets.compare_digest(supplied.encode(), API_KEY.encode())
+
+
 def require_api_key(
     x_api_key: Optional[str] = Header(default=None),
     api_key: Optional[str] = Query(default=None, include_in_schema=False),
 ) -> None:
-    """Check X-API-Key (or ?api_key= for EventSource/SSE, which cannot send headers)."""
-    if not API_KEY:
+    """Check X-API-Key (or ?api_key= for EventSource/SSE, which cannot send headers).
+
+    In demo mode no key is needed: every side effect is a dry run there.
+    """
+    if not API_KEY or demo_mode():
         return
-    supplied = x_api_key or api_key or ""
-    if not secrets.compare_digest(supplied.encode(), API_KEY.encode()):
+    if not _valid_key(x_api_key or api_key or ""):
+        raise HTTPException(status_code=401, detail="Missing or invalid API key.")
+
+
+def require_run_access(
+    request: Request,
+    x_api_key: Optional[str] = Header(default=None),
+    api_key: Optional[str] = Query(default=None, include_in_schema=False),
+) -> None:
+    """For endpoints that spend LLM budget: the key, or a demo-mode run within the limits."""
+    if _valid_key(x_api_key or api_key or ""):
+        return
+    if demo_mode():
+        DEMO_LIMITER.consume(client_ip(request))
+        return
+    if API_KEY:
         raise HTTPException(status_code=401, detail="Missing or invalid API key.")
 
 
@@ -294,7 +319,9 @@ async def lifespan(_app: FastAPI):
     """Initialize DB tables and idempotently ingest playbook docs into ChromaDB."""
     init_db()
     ingest_playbook()
-    if not API_KEY:
+    if demo_mode():
+        logger.info("DEMO_MODE on: agent runs are rate-limited per visitor; all actions are dry runs.")
+    elif not API_KEY:
         logger.warning("API_KEY is not set: agent and approval endpoints are unauthenticated.")
     yield
 
@@ -321,9 +348,16 @@ def health_check() -> dict[str, str]:
 
 
 @app.get("/auth/status")
-def auth_status() -> dict[str, bool]:
-    """Tell the UI whether protected endpoints need an API key."""
-    return {"auth_required": bool(API_KEY)}
+def auth_status(request: Request) -> dict[str, Any]:
+    """Tell the UI whether protected endpoints need an API key (and the demo quota left)."""
+    if demo_mode():
+        return {
+            "auth_required": False,
+            "demo_mode": True,
+            "demo_runs_left": DEMO_LIMITER.remaining(client_ip(request)),
+            "demo_runs_per_hour": DEMO_LIMITER.per_hour,
+        }
+    return {"auth_required": bool(API_KEY), "demo_mode": False}
 
 
 @app.get("/dashboard/overview")
@@ -510,7 +544,7 @@ def explain_customer_endpoint(
     return explanation
 
 
-@app.post("/retention/analyze/{customer_id}", dependencies=[Depends(require_api_key)])
+@app.post("/retention/analyze/{customer_id}", dependencies=[Depends(require_run_access)])
 def analyze_retention(
     customer_id: str,
     db: Session = Depends(get_db),
@@ -561,7 +595,7 @@ def analyze_retention(
     }
 
 
-@app.get("/retention/analyze/{customer_id}/stream", dependencies=[Depends(require_api_key)])
+@app.get("/retention/analyze/{customer_id}/stream", dependencies=[Depends(require_run_access)])
 def stream_analyze_retention(customer_id: str) -> StreamingResponse:
     """Stream real-time LangGraph node progress via Server-Sent Events (SSE)."""
     with SessionLocal() as db:
@@ -1007,7 +1041,7 @@ def get_arena_negotiation(
     raise HTTPException(status_code=404, detail=f"No arena negotiation for '{customer_id}'.")
 
 
-@app.get("/arena/live/{customer_id}", dependencies=[Depends(require_api_key)])
+@app.get("/arena/live/{customer_id}", dependencies=[Depends(require_run_access)])
 def stream_live_negotiation(
     customer_id: str,
     persona: str = Query(default="auto"),
